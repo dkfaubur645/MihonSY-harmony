@@ -4,6 +4,150 @@
 > 或新提交时生成一节。**版本号由脚本自动更新并自动出 HAP；表中列出的“待核对/待移植”模块
 > 仍需人工确认并按需移植到 ArkTS**，完成后可在对应条目前打勾。
 
+## 1.4.0-harmony.5（上游 v1.4.0 / code 13）
+
+- 同步时间：2026-12-28T02:12:59.559Z
+- 上游提交：`522a10a516` → `80781198d3`
+- 鸿蒙版本：`1.4.0-harmony.5`（versionCode 1140005）
+
+### 上游更新日志摘录
+
+## v1.4.0 (MihonSY)
+
+### 新增
+
+- **图像亮度 / 对比度 / 伽马调节**：阅读器滤镜新增亮度、对比度、伽马与自定义屏幕亮度调节。
+- **QNN 功耗档**：NPU 图像增强新增 QNN 功耗模式（性能 / 平衡）。
+
+### 优化
+
+- **ZIP 中央目录索引**：CBZ / ZIP 章节建立中央目录索引，打开与跳页定位更快。
+- **备份互通**：补全备份 protobuf 默认值字段，SY 与 Mihon 互刷恢复不再丢设置。
+- **页面预览缓存**：改用稳定缓存 key，E-Hentai / nhentai 缩略图不再因临时链接频繁失效或互相覆盖。
+
+### 修复
+
+- **双页拆分跨章节错位**：Pager 插入页按章节归属，不再串章错页。
+- **条漫关闭后延迟点击崩溃**：残留的单击回调不再触发布局。
+- **scanlator 过滤找不到章节**：当前章节被扫描组过滤时自动回退，不再崩溃。
+- **页码滑块抖动**：页码位数变化时滑块位置不再跳动。
+- **MangaDex 登录**：登录与登出请求带上改写后的 User-Agent。
+- **网络日志脱敏**：调试日志中的 Authorization / Auth 请求头自动打码。
+- **同名源下载目录归属**：占位源与已安装源同名时，已下载章节不再被误判为未下载或重复下载。
+
+### 变更文件与待核对模块
+
+| 移植领域 | 上游改动文件数 | 鸿蒙对应模块 | 状态 |
+| --- | --- | --- | --- |
+| 应用外壳 / 导航 / 构建配置 | 1 | `ets/entryability/EntryAbility.ets`<br>`ets/pages/Index.ets`<br>`ets/components/nav.ts`<br>`module.json5`<br>`harmony/build-profile.json5` | [ ] 待核对/移植 |
+| 其他（未映射，需人工判断） | 54 | — | [ ] 待核对/移植 |
+| 设置 / 偏好 | 2 | `ets/services/prefs.ts`<br>`ets/pages/SettingsPage.ets`<br>`ets/core/models.ts` | [ ] 待核对/移植 |
+| 图像增强 / 条漫 / 阅读器 | 12 | `ets/core/enhance_policy.ts`<br>`ets/core/models.ts`<br>`ets/services/enhance_service.ts`<br>`ets/pages/ReaderPage.ets`<br>`ets/pages/EnhancementPage.ets`<br>`cpp/enhance.cpp` | [ ] 待核对/移植 |
+| 备份 / 恢复 | 2 | `ets/core/backup_core.ts`<br>`ets/services/backup_service.ts` | [ ] 待核对/移植 |
+| 书架 / 章节 / 历史 / 下载 | 1 | `ets/services/library_service.ts`<br>`ets/services/page_service.ts`<br>`ets/components/LibraryView.ets`<br>`ets/components/HistoryView.ets`<br>`ets/components/UpdatesView.ets`<br>`ets/pages/MangaPage.ets` | [ ] 待核对/移植 |
+| 扩展 / 来源 / 仓库 | 3 | `ets/core/extension_index.ts`<br>`ets/core/rule_engine.ts`<br>`ets/services/repo_service.ts`<br>`ets/services/source_service.ts`<br>`ets/pages/ExtensionsPage.ets` | [ ] 待核对/移植 |
+| 文档/资源/CI（无需移植） | 5 | — | 自动忽略 |
+
+<details><summary>上游改动文件明细</summary>
+
+**应用外壳 / 导航 / 构建配置**
+
+- `app/build.gradle.kts` (修改, +5 -0)
+
+**其他（未映射，需人工判断）**
+
+- `app/proguard-rules.pro` (修改, +4 -0)
+- `app/src/main/cpp/CMakeLists.txt` (修改, +24 -0)
+- `app/src/main/cpp/include/QNN/HTP/QnnHtpCommon.h` (修改, +8 -0)
+- `app/src/main/cpp/include/QNN/HTP/QnnHtpDevice.h` (修改, +1 -0)
+- `app/src/main/cpp/include/QNN/QnnTypes.h` (修改, +1 -0)
+- `app/src/main/cpp/litert_api.h` (新增, +216 -0)
+- `app/src/main/cpp/litert_backend.cpp` (新增, +936 -0)
+- `app/src/main/cpp/litert_backend.h` (新增, +89 -0)
+- `app/src/main/cpp/litert_jni.cpp` (新增, +334 -0)
+- `app/src/main/java/eu/kanade/domain/track/interactor/SyncChapterProgressWithTrack.kt` (修改, +5 -3)
+- `app/src/main/java/eu/kanade/domain/track/interactor/TrackChapter.kt` (修改, +4 -2)
+- `app/src/main/java/eu/kanade/presentation/webview/WebViewScreenContent.kt` (修改, +5 -1)
+- `app/src/main/java/eu/kanade/tachiyomi/App.kt` (修改, +10 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/data/coil/TachiyomiImageDecoder.kt` (修改, +6 -8)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/kavita/Kavita.kt` (修改, +6 -4)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/kavita/KavitaInterceptor.kt` (修改, +6 -5)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/mangaupdates/MangaUpdatesApi.kt` (修改, +1 -1)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/mangaupdates/dto/MUListItem.kt` (修改, +6 -1)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/shikimori/Shikimori.kt` (修改, +3 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/data/track/shikimori/dto/SMOAuth.kt` (修改, +3 -1)
+- `app/src/main/java/eu/kanade/tachiyomi/diagnostic/DiagLog.kt` (新增, +37 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/diagnostic/DiagnosticLogBuffer.kt` (新增, +230 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/diagnostic/ProcessExitDiagnostics.kt` (新增, +279 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/source/online/all/EHentai.kt` (修改, +59 -49)
+- `app/src/main/java/eu/kanade/tachiyomi/source/online/all/Lanraragi.kt` (修改, +55 -20)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/browse/source/globalsearch/SearchScreenModel.kt` (修改, +8 -2)
+- `app/src/main/java/eu/kanade/tachiyomi/util/CrashLogUtil.kt` (修改, +7 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/LiteRtNative.kt` (新增, +232 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/LiteRtSelfTestActivity.kt` (新增, +443 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/NpuModelPluginScanner.kt` (修改, +56 -4)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/UpscaleModelRegistry.kt` (修改, +4 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/UpscaleModelSpec.kt` (修改, +24 -2)
+- `app/src/main/java/eu/kanade/tachiyomi/util/waifu2x/Waifu2x.kt` (修改, +464 -51)
+- `app/src/main/java/exh/eh/EHentaiUpdateHelper.kt` (修改, +86 -97)
+- `app/src/main/java/exh/favorites/FavoritesSyncHelper.kt` (修改, +9 -4)
+- `app/src/main/java/exh/md/network/MangaDexLoginHelper.kt` (修改, +1 -1)
+- `app/src/main/java/exh/recs/batch/RecommendationSearchHelper.kt` (修改, +7 -2)
+- `app/src/main/java/exh/uconfig/EHConfigurator.kt` (修改, +6 -4)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtp.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV69Skel.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV69Stub.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV73Skel.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV73Stub.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV75Skel.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV75Stub.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV79Skel.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV79Stub.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV81Skel.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV81Stub.so` (修改, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV85Skel.so` (新增, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnHtpV85Stub.so` (新增, +0 -0)
+- `app/src/main/jniLibs/arm64-v8a/libQnnSystem.so` (修改, +0 -0)
+- `core/common/src/main/kotlin/mihon/core/common/archive/ArchiveInputStream.kt` (修改, +1 -0)
+- `presentation-core/src/main/java/tachiyomi/presentation/core/components/WheelPicker.kt` (修改, +5 -5)
+
+**设置 / 偏好**
+
+- `app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt` (修改, +1 -1)
+- `app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsReaderScreen.kt` (修改, +16 -12)
+
+**图像增强 / 条漫 / 阅读器**
+
+- `app/src/main/java/eu/kanade/presentation/reader/ChapterListDialog.kt` (修改, +125 -64)
+- `app/src/main/java/eu/kanade/presentation/reader/ReaderPageIndicator.kt` (修改, +97 -3)
+- `app/src/main/java/eu/kanade/presentation/reader/settings/GeneralSettingsPage.kt` (修改, +8 -6)
+- `app/src/main/java/eu/kanade/presentation/reader/settings/ImageEnhancementSection.kt` (修改, +65 -6)
+- `app/src/main/java/eu/kanade/presentation/reader/settings/ReaderStatusItemsChipRow.kt` (新增, +39 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt` (修改, +89 -16)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/loader/ArchivePageLoader.kt` (修改, +63 -11)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/loader/ChapterLoader.kt` (修改, +1 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/loader/PageLoader.kt` (修改, +12 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/model/ReaderChapter.kt` (修改, +5 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/setting/ReaderPreferences.kt` (修改, +26 -3)
+- `app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/ReaderPageImageView.kt` (修改, +10 -3)
+
+**备份 / 恢复**
+
+- `app/src/main/java/eu/kanade/tachiyomi/data/backup/BackupNotifier.kt` (修改, +1 -0)
+- `app/src/main/java/eu/kanade/tachiyomi/data/backup/create/BackupCreator.kt` (修改, +3 -2)
+
+**书架 / 章节 / 历史 / 下载**
+
+- `app/src/main/java/eu/kanade/tachiyomi/data/download/Downloader.kt` (修改, +2 -1)
+
+**扩展 / 来源 / 仓库**
+
+- `app/src/main/java/eu/kanade/tachiyomi/extension/installer/PackageInstallerInstaller.kt` (修改, +8 -1)
+- `source-api/consumer-proguard.pro` (修改, +4 -0)
+- `source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/source/PagePreviewSource.kt` (修改, +3 -0)
+
+</details>
+
 ## 1.4.0-harmony.2（上游 v1.4.0 / code 13）
 
 - 同步时间：2026-12-23T15:36:29.465Z
